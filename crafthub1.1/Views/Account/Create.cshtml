@@ -1,0 +1,86 @@
+﻿@model crafthub1._1.Models.Cliente
+
+@{
+    ViewBag.Title = "Crea tu cuenta";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            @* Tarjeta con sombra y bordes redondeados *@
+            <div class="card shadow-lg border-0" style="border-radius: 15px; background: white;">
+                <div class="card-body p-5">
+
+                    <h2 class="text-center fw-bold mb-4" style="color: #004170;">Completa tus datos</h2>
+                    <p class="text-center text-muted small mb-4">Usa tu cuenta de Gmail para recibir tu código de seguridad.</p>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            @* Nombre Completo *@
+                            <div class="col-md-12 mb-3">
+                                <label class="small fw-bold text-muted">NOMBRE COMPLETO</label>
+                                @Html.EditorFor(model => model.NombreCompleto, new { htmlAttributes = new { @class = "form-control", placeholder = "Ej. Yair Daniel Pérez", style = "border-radius: 8px;" } })
+                                @Html.ValidationMessageFor(model => model.NombreCompleto, "", new { @class = "text-danger small" })
+                            </div>
+
+                            @* Correo Gmail *@
+                            <div class="col-md-12 mb-3">
+                                <label class="small fw-bold text-muted">GMAIL</label>
+                                @Html.EditorFor(model => model.CorreoGmail, new { htmlAttributes = new { @class = "form-control", placeholder = "tuusuario@gmail.com", style = "border-radius: 8px;" } })
+                                @Html.ValidationMessageFor(model => model.CorreoGmail, "", new { @class = "text-danger small" })
+                            </div>
+
+                            @* Teléfono *@
+                            <div class="col-md-6 mb-3">
+                                <label class="small fw-bold text-muted">TELÉFONO</label>
+                                @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { @class = "form-control", placeholder = "9612345678", style = "border-radius: 8px;" } })
+                            </div>
+
+                            @* Password (Campo Nuevo) *@
+                            <div class="col-md-6 mb-3">
+                                <label class="small fw-bold text-muted">CONTRASEÑA</label>
+                                @Html.PasswordFor(model => model.Password, new { @class = "form-control", placeholder = "Crea una clave", style = "border-radius: 8px;" })
+                                @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger small" })
+                            </div>
+
+                            @* Dirección *@
+                            <div class="col-md-12 mb-4">
+                                <label class="small fw-bold text-muted">DIRECCIÓN DE ENVÍO</label>
+                                @Html.TextAreaFor(model => model.DireccionEnvio, new { @class = "form-control", rows = "2", placeholder = "Calle, Número, Colonia...", style = "border-radius: 8px;" })
+                            </div>
+                        </div>
+
+                        @* Resumen de errores de validación *@
+                        if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger py-2 small shadow-sm">
+                                @Html.ValidationSummary(true, "", new { @class = "m-0" })
+                            </div>
+                        }
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold shadow-sm" style="background-color: #FFF159; color: #333; border: none; border-radius: 10px; padding: 15px;">
+                                Crear mi cuenta
+                            </button>
+                        </div>
+                    }
+
+                    <div class="text-center mt-4">
+                        <p class="small text-muted">¿Ya tienes cuenta? <a href="@Url.Action("Login", "Account")" class="fw-bold text-decoration-none" style="color: #004170;">Ingresa aquí</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="@Url.Action("Index", "Home")" class="text-muted text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> Volver al inicio</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

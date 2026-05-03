@@ -1,0 +1,74 @@
+﻿@model crafthub1._1.Models.Producto
+
+@{
+    ViewBag.Title = Model.NombreProducto + " - Craft-Hub";
+}
+
+<div class="container mt-5 mb-5">
+    <div class="card shadow-sm border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="row g-0 bg-white">
+
+            <div class="col-md-7 p-4 border-end d-flex align-items-center justify-content-center bg-light">
+                <img src="@Model.ImagenURL" class="img-fluid rounded shadow-sm"
+                     style="max-height: 500px; object-fit: contain;" alt="@Model.NombreProducto">
+            </div>
+
+            <div class="col-md-5 p-5">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Index")" class="text-decoration-none text-muted small">Volver al listado</a></li>
+                        <li class="breadcrumb-item active small" aria-current="page">@Model.Categoria</li>
+                    </ol>
+                </nav>
+
+                <h1 class="fw-bold mb-3" style="color: #333;">@Model.NombreProducto</h1>
+
+                <div class="mb-3">
+                    <span class="text-warning small"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                    <span class="text-muted small ms-2">4.8 (15 opiniones)</span>
+                </div>
+
+                <h2 class="display-5 fw-normal mb-4">$ @Model.Precio.ToString("N2")</h2>
+
+                <div class="mb-4">
+                    <p class="text-success fw-bold mb-1"><i class="fas fa-truck me-2"></i>Envío gratis a todo el país</p>
+                    <p class="text-muted small">Llega el lunes a Chiapa de Corzo</p>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold">Descripción</h6>
+                    <p class="text-secondary" style="line-height: 1.6;">@Model.Descripcion</p>
+                </div>
+
+                <div class="p-3 border rounded mb-4 bg-light">
+                    <p class="mb-0 small text-muted">Vendido por: <strong class="text-primary">@(Model.Artesano?.NombreNegocio ?? "Artesano de Chiapas")</strong></p>
+                </div>
+
+                <div class="d-grid gap-3">
+                    <a href="@Url.Action("Comprar", "Productos", new { id = Model.ProductoID })"
+                       class="btn btn-primary btn-lg fw-bold rounded-pill d-flex align-items-center justify-content-center"
+                       style="background-color: #3483fa; border: none; text-decoration: none; color: white;">
+                        Comprar ahora
+                    </a>
+
+                    <a href="@Url.Action("AgregarCarrito", "Productos", new { id = Model.ProductoID })"
+                       class="btn btn-lg fw-bold rounded-pill d-flex align-items-center justify-content-center"
+                       style="background-color: rgba(65,137,230,.15); color: #3483fa; border: none; text-decoration: none;">
+                        Agregar al carrito
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: ">";
+    }
+
+    .btn-lg {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+</style>

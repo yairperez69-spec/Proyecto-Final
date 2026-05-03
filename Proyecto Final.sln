@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36930.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "crafthub1.1", "crafthub1.1\crafthub1.1.csproj", "{9EAFAA7E-C979-4662-BA9C-B0C3FA408312}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CraftHub.Admin", "CraftHub.Admin\CraftHub.Admin.csproj", "{33C35904-C200-4D76-8B33-016B4CB5C98E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9EAFAA7E-C979-4662-BA9C-B0C3FA408312}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9EAFAA7E-C979-4662-BA9C-B0C3FA408312}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9EAFAA7E-C979-4662-BA9C-B0C3FA408312}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9EAFAA7E-C979-4662-BA9C-B0C3FA408312}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33C35904-C200-4D76-8B33-016B4CB5C98E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33C35904-C200-4D76-8B33-016B4CB5C98E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33C35904-C200-4D76-8B33-016B4CB5C98E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33C35904-C200-4D76-8B33-016B4CB5C98E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {741FC5F4-978D-4439-9307-82C1669DB5DE}
+	EndGlobalSection
+EndGlobal

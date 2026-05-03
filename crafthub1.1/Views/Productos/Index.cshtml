@@ -1,0 +1,94 @@
+﻿@model IEnumerable<crafthub1._1.Models.Producto>
+
+@{
+    ViewBag.Title = "Catálogo de Artesanías - Craft-Hub";
+}
+
+<div class="container mt-5">
+    @* Encabezado de la Sección *@
+    <div class="text-center mb-5">
+        <h1 class="fw-bold" style="color: #004170;">Nuestras Artesanías</h1>
+        <p class="text-muted">Directo desde las manos de artesanos chiapanecos a tu hogar.</p>
+        <hr class="mx-auto" style="width: 60px; border: 2px solid #FFF159; opacity: 1;">
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100 shadow-sm border-0 card-artesano">
+                    @* 1. Imagen con Badge de Categoría *@
+                    <div class="position-relative">
+                        <img src="@item.ImagenURL" class="card-img-top" alt="@item.NombreProducto"
+                             style="height: 220px; object-fit: cover; border-radius: 15px 15px 0 0;">
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-2 opacity-75">
+                            @item.Categoria
+                        </span>
+                    </div>
+
+                    <div class="card-body d-flex flex-column">
+                        @* 2. Nombre y Vendedor *@
+                        <h5 class="card-title fw-bold mb-1" style="color: #333;">@item.NombreProducto</h5>
+                        <p class="small text-muted mb-3">Vendido por: @(item.Artesano?.NombreNegocio ?? "Artesano Local")</p>
+                        @* 3. Precio con formato de moneda *@
+                        <p class="card-text text-success fs-4 fw-bold mb-4">
+                            $ @item.Precio.ToString("N2")
+                        </p>
+
+                       
+                        @* 4. Acciones *@
+                        <div class="d-grid gap-2 mt-auto">
+                            @* El botón de Ver Detalles siempre es público *@
+                            <a href="@Url.Action("Details", "Productos", new { id = item.ProductoID })"
+                               class="btn btn-outline-primary rounded-pill fw-bold">
+                                <i class="fas fa-eye me-1"></i> Ver Detalles
+                            </a>
+
+                            @* Lógica condicional para el botón de compra *@
+                            @if (Session["ClienteNombre"] != null)
+                            {
+                                @* Si hay sesión, el botón funciona normalmente *@
+                                <button class="btn btn-warning rounded-pill fw-bold" style="background-color: #FFF159; border: none;">
+                                    <i class="fas fa-shopping-cart me-1"></i> Agregar
+                                </button>
+                            }
+                            else
+                            {
+                                @* Si es invitado, lo redirigimos al Login al intentar comprar *@
+                                <a href="@Url.Action("Login", "Account")"
+                                   class="btn btn-warning rounded-pill fw-bold"
+                                   style="background-color: #FFF159; border: none; display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-shopping-cart me-1"></i> Inicia sesión para comprar
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* Efecto de elevación al pasar el mouse */
+    .card-artesano {
+        transition: all 0.3s ease-in-out;
+        border-radius: 15px;
+    }
+
+        .card-artesano:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15) !important;
+        }
+
+    /* Botón de advertencia personalizado */
+    .btn-warning:hover {
+        background-color: #e6d000 !important;
+        transform: scale(1.02);
+    }
+
+    /* Ajuste para que todas las cards tengan el mismo alto */
+    .card-body {
+        padding: 1.25rem;
+    }
+</style>

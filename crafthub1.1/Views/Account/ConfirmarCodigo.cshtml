@@ -1,0 +1,11 @@
+﻿@using (Html.BeginForm())
+{
+    <input type="hidden" name="correo" value="@ViewBag.Correo" />
+
+    <div class="form-group">
+        <label>Introduce el código enviado a @ViewBag.Correo</label>
+        <input type="text" name="codigoIngresado" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Verificar Cuenta</button>
+}

@@ -1,0 +1,108 @@
+﻿<Window x:Class="CraftHub.Admin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Craft-Hub | Acceso" Height="550" Width="900"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="Control" x:Key="CampoRedondeado">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border x:Name="border" Background="White" BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1" CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#004170"/>
+                                <Setter TargetName="border" Property="BorderThickness" Value="1.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotonTextoModerno" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#004170"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="5" Padding="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F0F7FF"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.97" ScaleY="0.97"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="30" Background="White">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="380"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="#004170" CornerRadius="30,0,0,30">
+                <StackPanel VerticalAlignment="Center" Margin="40">
+                    <TextBlock Text="CRAFT-HUB" Foreground="#FFF159" FontSize="42" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="ADMINISTRACIÓN" Foreground="White" HorizontalAlignment="Center" Opacity="0.7"/>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <ContentControl x:Name="ContenedorPrincipal" Panel.ZIndex="1"/>
+
+                <StackPanel x:Name="PanelLogin" VerticalAlignment="Center" Margin="50" Panel.ZIndex="0">
+                    <TextBlock Text="¡Hola!" FontSize="40" FontWeight="Bold" Foreground="#333" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Correo Electrónico" Margin="0,10,0,5" FontWeight="SemiBold" Foreground="#555"/>
+                    <TextBox x:Name="txtUser" Style="{StaticResource CampoRedondeado}"/>
+
+                    <TextBlock Text="Contraseña" Margin="0,10,0,5" FontWeight="SemiBold" Foreground="#555"/>
+                    <PasswordBox x:Name="txtPass" Style="{StaticResource CampoRedondeado}"/>
+
+                    <Button x:Name="BtnEntrar" Content="INICIAR SESIÓN" Background="#004170" Foreground="White" 
+                            FontWeight="Bold" Height="45" Margin="0,25,0,0" Cursor="Hand" Click="BtnEntrar_Click" 
+                            FocusVisualStyle="{x:Null}">
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border Background="{TemplateBinding Background}" CornerRadius="12">
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                            </ControlTemplate>
+                        </Button.Template>
+                    </Button>
+
+                    <Button Content="¿No tienes cuenta? Regístrate aquí" Style="{StaticResource BotonTextoModerno}"
+                            Margin="0,20,0,5" Click="BtnIrARegistro_Click"/>
+
+                    <Button Content="¿Olvidaste tu contraseña?" Style="{StaticResource BotonTextoModerno}"
+                            FontSize="12" Click="BtnRecuperarPass_Click"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

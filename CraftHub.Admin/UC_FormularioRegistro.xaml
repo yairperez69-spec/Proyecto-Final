@@ -1,0 +1,86 @@
+﻿<UserControl x:Class="CraftHub.Admin.UC_FormularioRegistro"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="550" d:DesignWidth="450">
+
+    <UserControl.Resources>
+        <Style x:Key="CampoRedondeado" TargetType="Control">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#DDD"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Border x:Name="border" Background="White" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="1" 
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotonTextoModerno" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#004170"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="5" Padding="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F0F7FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="White" CornerRadius="20" Padding="30">
+        <StackPanel>
+            <TextBlock Text="Crea tu cuenta" FontSize="28" FontWeight="Bold" Foreground="#004170" Margin="0,0,0,5"/>
+            <TextBlock Text="Ingresa tus datos para comenzar a vender en Craft-Hub." Foreground="Gray" Margin="0,0,0,25" TextWrapping="Wrap"/>
+
+            <TextBlock Text="NOMBRE DEL NEGOCIO" FontSize="11" FontWeight="Bold" Foreground="#555" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtNegocio" Style="{StaticResource CampoRedondeado}" Margin="0,0,0,15"/>
+
+            <TextBlock Text="NOMBRE DEL REPRESENTANTE" FontSize="11" FontWeight="Bold" Foreground="#555" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtRepresentante" Style="{StaticResource CampoRedondeado}" Margin="0,0,0,15"/>
+
+            <TextBlock Text="GMAIL DE CONTACTO" FontSize="11" FontWeight="Bold" Foreground="#555" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtGmail" Style="{StaticResource CampoRedondeado}" Margin="0,0,0,15"/>
+
+            <TextBlock Text="CONTRASEÑA" FontSize="11" FontWeight="Bold" Foreground="#555" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="txtPass" Style="{StaticResource CampoRedondeado}" Margin="0,0,0,25"/>
+
+            <Button x:Name="btnSiguiente" Content="ENVIAR CÓDIGO A GMAIL" 
+                    Background="#004170" Foreground="White" Height="48" FontWeight="Bold" 
+                    Cursor="Hand" Click="BtnSiguiente_Click" FocusVisualStyle="{x:Null}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="24">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+
+            <Button Content="¿Ya tienes cuenta? Inicia sesión" 
+                    Style="{StaticResource BotonTextoModerno}"
+                    Margin="0,15,0,0" 
+                    Click="BtnRegresar_Click"/>
+        </StackPanel>
+    </Border>
+</UserControl>

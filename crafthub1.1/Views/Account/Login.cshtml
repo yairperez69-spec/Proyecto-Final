@@ -1,0 +1,28 @@
+﻿@model crafthub1._1.Models.Cliente
+@{ ViewBag.Title = "Ingresar"; }
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0" style="border-radius: 15px;">
+                <div class="card-body p-5">
+                    <h2 class="text-center fw-bold mb-4" style="color: #004170;">¡Hola! Ingresa</h2>
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="small fw-bold text-muted">GMAIL</label>
+                            <input type="email" name="correo" class="form-control" placeholder="ejemplo@gmail.com" required>
+                        </div>
+                        <div class="mb-4">
+                            <label class="small fw-bold text-muted">CONTRASEÑA</label>
+                            <input type="password" name="password" class="form-control" placeholder="Tu contraseña" required>
+                        </div>
+                        if (ViewBag.Error != null)
+                        { <div class="alert alert-danger py-2 small">@ViewBag.Error</div> }
+                    <button type="submit" class="btn btn-primary w-100 fw-bold" style="background-color: #004170;">Continuar</button>
+                }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

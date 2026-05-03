@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Craft-Hub Chiapas</title>
+
+    @* Google Fonts para un look moderno *@
+    <link href="https://fonts.googleapis.com/css2?family=Proxima+Nova:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        body {
+            font-family: 'Proxima Nova', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navbar con psicología de confianza */
+        .navbar-custom {
+            background-color: #004170;
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        /* Barra de búsqueda estilo marketplace */
+        .search-container {
+            max-width: 600px;
+            width: 100%;
+            margin: 0 20px;
+        }
+
+        .search-input {
+            border-radius: 20px 0 0 20px;
+            border: none;
+            padding: 10px 20px;
+        }
+
+        .search-btn {
+            border-radius: 0 20px 20px 0;
+            background-color: #fff;
+            border: none;
+            color: #666;
+            padding: 10px 15px;
+        }
+
+        /* Botones estilo psicología de compra */
+        .btn-ingresa {
+            color: white !important;
+            font-weight: 600;
+        }
+
+        .btn-crea-cuenta {
+            background-color: #FFF159;
+            color: #333 !important;
+            font-weight: 700;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+            .btn-crea-cuenta:hover {
+                background-color: #e6d000;
+                transform: scale(1.02);
+            }
+
+        .nav-link {
+            font-size: 0.95rem;
+            margin-right: 15px;
+            transition: 0.2s;
+        }
+
+            .nav-link:hover {
+                opacity: 0.8;
+            }
+
+        .footer-custom {
+            background: white;
+            padding: 40px 0;
+            margin-top: 50px;
+            border-top: 1px solid #ddd;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.2rem;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+            <div class="container-fluid px-lg-5">
+                @* Logo *@
+                <a class="navbar-brand fw-bold text-white" href="@Url.Action("Index", "Home")">
+                    <span style="color: #FFF159;">Craft</span>-Hub
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    @* Buscador centralizado *@
+                    <form class="d-flex search-container mx-auto mt-2 mt-lg-0">
+                        <input class="form-control search-input" type="search" placeholder="Busca artesanías, textiles, joyería..." aria-label="Search">
+                        <button class="search-btn" type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+
+                    @* Enlaces de Navegación y Cuentas *@
+                <ul class="navbar-nav align-items-lg-center">
+                    <li class="nav-item">
+                        @Html.ActionLink("Explorar", "Index", "Productos", null, new { @class = "nav-link text-white" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Categorías", "About", "Home", null, new { @class = "nav-link text-white" })
+                    </li>
+
+                    @if (Session["ClienteNombre"] != null)
+                    {
+                        @* SI HAY SESIÓN: Mostramos saludo y botón de Salir *@
+                        <li class="nav-item">
+                            <span class="nav-link text-warning fw-bold">
+                                <i class="fas fa-user-circle me-1"></i> ¡Hola, @Session["ClienteNombre"]!
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a href="@Url.Action("Logout", "Account")" class="nav-link text-white small opacity-75">Cerrar Sesión</a>
+                        </li>
+                    }
+                    else
+                    {
+                        @* SI NO HAY SESIÓN: Mostramos los botones de registro e ingreso originales *@
+                        <li class="nav-item ms-lg-3">
+                            @Html.ActionLink("Crea tu cuenta", "Create", "Account", null, new { @class = "nav-link btn btn-crea-cuenta px-3 py-1 shadow-sm" })
+                        </li>
+                        <li class="nav-item">
+                            @Html.ActionLink("Ingresa", "Login", "Account", null, new { @class = "nav-link btn-ingresa" })
+                        </li>
+                    }
+
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a href="#" class="cart-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                    </li>
+                </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-custom text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold">COMPRA SEGURA</h6>
+                    <p class="small text-muted">Tus datos están protegidos con validación de Gmail.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold">CRAFT-HUB CHIAPAS</h6>
+                    <p class="small text-muted">&copy; @DateTime.Now.Year - El marketplace de artesanos locales.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="fw-bold">MÉTODOS DE PAGO</h6>
+                    <i class="fab fa-cc-visa fa-2x mx-2 text-muted"></i>
+                    <i class="fab fa-cc-mastercard fa-2x mx-2 text-muted"></i>
+                    <i class="fab fa-paypal fa-2x mx-2 text-muted"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>
